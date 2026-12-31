@@ -75,6 +75,16 @@ class FirestoreListRepository @Inject constructor(
         }
     }
 
+    override suspend fun deleteList(list: SharedList) {
+        val listRef = lists.document(list.id)
+        val tasks = listRef.collection("tasks").get().await()
+        val batch = firestore.batch()
+        tasks.documents.forEach { batch.delete(it.reference) }
+        batch.delete(invites.document(list.code))
+        batch.delete(listRef)
+        batch.commit().await()
+    }
+
     private fun newInviteCode(): String {
         return (1..ListInvite.CODE_LENGTH).map {
             INVITE_ALPHABET.random()

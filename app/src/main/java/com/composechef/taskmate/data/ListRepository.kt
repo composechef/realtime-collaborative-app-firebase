@@ -10,4 +10,6 @@ interface ListRepository {
     suspend fun createList(owner: User, name: String, description: String, color: Int)
 
     fun observeList(listId: String): Flow<SharedList?>
+
+    suspend fun deleteList(list: SharedList)
 }

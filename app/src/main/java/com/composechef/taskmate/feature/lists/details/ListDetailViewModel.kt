@@ -54,6 +54,11 @@ class ListDetailViewModel @AssistedInject constructor(
 
     fun deleteTask(task: Task) = launchWrite { taskRepository.deleteTask(task) }
 
+    fun deleteList() {
+        val state = uiState.value as? ListDetailUiState.Success ?: return
+        launchWrite { listRepository.deleteList(state.list) }
+    }
+
     @AssistedFactory
     interface Factory {
         fun create(listId: String): ListDetailViewModel

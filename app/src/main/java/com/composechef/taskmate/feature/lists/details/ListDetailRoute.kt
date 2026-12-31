@@ -23,6 +23,6 @@ fun ListDetailRoute(listId: String, onBack: () -> Unit) {
         onSaveTask = viewModel::saveTask,
         onSetTaskCompleted = viewModel::setTaskCompleted,
         onDeleteTask = viewModel::deleteTask,
-        onDeleteList = {},
+        onDeleteList = viewModel::deleteList,
     )
 }
