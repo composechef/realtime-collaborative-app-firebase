@@ -5,7 +5,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.composechef.taskmate.core.designsystem.theme.TaskMateTheme
-import com.composechef.taskmate.feature.auth.WelcomeScreen
+import com.composechef.taskmate.navigation.TaskMateNavigation
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -13,9 +13,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContent {
             TaskMateTheme {
-                // For now, the app only shows the welcome screen.
-                // You'll connect all the screens with Navigation 3 in the next step of the codelab.
-                WelcomeScreen(onGetStarted = {}, onSignIn = {})
+                TaskMateNavigation()
             }
         }
     }

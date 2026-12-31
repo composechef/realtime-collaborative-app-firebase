@@ -1,8 +1,7 @@
-# TaskMate: starter project
+# TaskMate: finished project
 
-Starter project for the ComposeChef codelab **"Build a real-time collaborative app with Firebase"**.
+Finished project for the ComposeChef codelab **"Build a real-time collaborative app with Firebase"**.
 
-The app's screens are ready, but nothing connects them and they have no data. You'll add navigation, accounts and real-time shared lists as you follow the codelab.
+This branch has one commit per step, tagged `step-02` to `step-15`. To see the app as it stands at the end of a step, check out its tag, for example `git checkout step-08`.
 
-- `starter`: the starting point of the codelab.
-- `final`: the finished app, with one commit per step (tags `step-02` to `step-15`).
+The app needs your own `google-services.json` in the `app/` folder. The "Create your Firebase project" step shows how to get it.
