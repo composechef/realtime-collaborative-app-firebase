@@ -5,13 +5,14 @@ import com.composechef.taskmate.data.AuthRepository
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.userProfileChangeRequest
+import javax.inject.Inject
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.tasks.await
 
-class FirebaseAuthRepository(private val auth: FirebaseAuth) : AuthRepository {
+class FirebaseAuthRepository @Inject constructor(private val auth: FirebaseAuth) : AuthRepository {
 
     override val currentUser: Flow<User?> = callbackFlow {
         val listener = FirebaseAuth.IdTokenListener { firebaseAuth ->

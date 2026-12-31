@@ -2,17 +2,14 @@ package com.composechef.taskmate.feature.auth
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.composechef.taskmate.data.firebase.FirebaseAuthRepository
-import com.google.firebase.Firebase
-import com.google.firebase.auth.auth
 
 @Composable
 fun SignUpRoute(
     onSignIn: () -> Unit,
     onBack: () -> Unit,
-    viewModel: SignUpViewModel = viewModel { SignUpViewModel(FirebaseAuthRepository(Firebase.auth)) },
+    viewModel: SignUpViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     SignUpScreen(
