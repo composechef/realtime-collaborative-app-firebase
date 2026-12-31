@@ -13,8 +13,7 @@ import com.composechef.taskmate.core.model.User
 import com.composechef.taskmate.feature.lists.ListsRoute
 import com.composechef.taskmate.feature.lists.details.ListDetailRoute
 import com.composechef.taskmate.feature.profile.ProfileRoute
-import com.composechef.taskmate.feature.tasks.MyTasksScreen
-import com.composechef.taskmate.feature.tasks.MyTasksUiState
+import com.composechef.taskmate.feature.tasks.MyTasksRoute
 
 @Composable
 fun MainNavigation(user: User) {
@@ -42,12 +41,10 @@ fun MainNavigation(user: User) {
                     )
                 }
                 entry<MyTasks> {
-                    MyTasksScreen(
-                        uiState = MyTasksUiState.Success(emptyList()),
-                        onOpenList = {},
-                        onSetTaskCompleted = { _, _ -> },
-                        onDeleteTask = {},
-                        onRestoreTask = {},
+                    MyTasksRoute(
+                        onOpenList = { listId ->
+                            backStack.add(ListDetail(listId))
+                        },
                     )
                 }
                 entry<Profile> {

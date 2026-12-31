@@ -41,6 +41,14 @@ class FirestoreTaskRepository @Inject constructor(
         tasksOf(task.listId).document(task.id).delete().await()
     }
 
+    override fun observeAssignedTasks(userId: String): Flow<List<Task>> {
+        return firestore
+            .collectionGroup("tasks")
+            .whereEqualTo("assigneeId", userId)
+            .dataObjects<TaskDocument>()
+            .map { documents -> documents.map { it.toDomain() }.sortedWith(TaskOrder) }
+    }
+
     private companion object {
         /** Most urgent tasks first, those without a due date last, then by title. */
         val TaskOrder = compareBy<Task>(

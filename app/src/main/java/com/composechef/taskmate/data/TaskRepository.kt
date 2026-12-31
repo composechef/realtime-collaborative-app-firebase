@@ -11,4 +11,6 @@ interface TaskRepository {
     suspend fun setCompleted(task: Task, completed: Boolean)
 
     suspend fun deleteTask(task: Task)
+
+    fun observeAssignedTasks(userId: String): Flow<List<Task>>
 }
