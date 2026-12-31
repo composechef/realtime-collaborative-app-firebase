@@ -4,8 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import com.composechef.taskmate.feature.auth.ResetPasswordScreen
-import com.composechef.taskmate.feature.auth.ResetPasswordUiState
+import com.composechef.taskmate.feature.auth.ResetPasswordRoute
 import com.composechef.taskmate.feature.auth.SignInRoute
 import com.composechef.taskmate.feature.auth.SignUpRoute
 import com.composechef.taskmate.feature.auth.WelcomeScreen
@@ -38,11 +37,7 @@ fun AuthNavigation(onSignedIn: () -> Unit) {
                 )
             }
             entry<ResetPassword> {
-                ResetPasswordScreen(
-                    uiState = ResetPasswordUiState.Idle,
-                    onSendResetEmail = {},
-                    onBack = { backStack.removeLastOrNull() },
-                )
+                ResetPasswordRoute(onBack = { backStack.removeLastOrNull() })
             }
         },
     )
