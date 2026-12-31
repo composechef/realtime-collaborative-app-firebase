@@ -10,6 +10,8 @@ import com.composechef.taskmate.data.firebase.model.ListDocument
 import com.composechef.taskmate.data.firebase.model.MemberDocument
 import com.composechef.taskmate.data.firebase.model.toDomain
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.snapshots
+import com.google.firebase.firestore.toObject
 import com.google.firebase.firestore.toObjects
 import java.util.Date
 import javax.inject.Inject
@@ -65,6 +67,12 @@ class FirestoreListRepository @Inject constructor(
             .set(invites.document(code), invite)
             .commit()
             .await()
+    }
+
+    override fun observeList(listId: String): Flow<SharedList?> {
+        return lists.document(listId).snapshots().map { snapshot ->
+            snapshot.toObject<ListDocument>()?.toDomain()
+        }
     }
 
     private fun newInviteCode(): String {

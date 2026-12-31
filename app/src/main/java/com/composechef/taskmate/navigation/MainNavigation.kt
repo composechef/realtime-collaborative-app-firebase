@@ -11,6 +11,7 @@ import com.composechef.taskmate.core.designsystem.components.HomeScaffold
 import com.composechef.taskmate.core.designsystem.components.HomeTab
 import com.composechef.taskmate.core.model.User
 import com.composechef.taskmate.feature.lists.ListsRoute
+import com.composechef.taskmate.feature.lists.details.ListDetailRoute
 import com.composechef.taskmate.feature.profile.ProfileRoute
 import com.composechef.taskmate.feature.tasks.MyTasksScreen
 import com.composechef.taskmate.feature.tasks.MyTasksUiState
@@ -23,6 +24,7 @@ fun MainNavigation(user: User) {
     HomeScaffold(
         selectedTab = selectedTab,
         onTabSelected = { tab -> backStack.switchTab(tab.toNavKey()) },
+        showNavigation = backStack.lastOrNull() !is ListDetail,
     ) {
         NavDisplay(
             backStack = backStack,
@@ -33,7 +35,11 @@ fun MainNavigation(user: User) {
             ),
             entryProvider = entryProvider {
                 entry<Lists> {
-                    ListsRoute(onOpenList = {})
+                    ListsRoute(
+                        onOpenList = { listId ->
+                            backStack.add(ListDetail(listId))
+                        },
+                    )
                 }
                 entry<MyTasks> {
                     MyTasksScreen(
@@ -46,6 +52,12 @@ fun MainNavigation(user: User) {
                 }
                 entry<Profile> {
                     ProfileRoute(user = user)
+                }
+                entry<ListDetail> { key ->
+                    ListDetailRoute(
+                        listId = key.listId,
+                        onBack = { backStack.removeLastOrNull() },
+                    )
                 }
             },
         )
