@@ -9,14 +9,15 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.composechef.taskmate.core.designsystem.components.HomeScaffold
 import com.composechef.taskmate.core.designsystem.components.HomeTab
+import com.composechef.taskmate.core.model.User
 import com.composechef.taskmate.feature.lists.ListsScreen
 import com.composechef.taskmate.feature.lists.ListsUiState
-import com.composechef.taskmate.feature.profile.ProfileScreen
+import com.composechef.taskmate.feature.profile.ProfileRoute
 import com.composechef.taskmate.feature.tasks.MyTasksScreen
 import com.composechef.taskmate.feature.tasks.MyTasksUiState
 
 @Composable
-fun MainNavigation(onSignOut: () -> Unit) {
+fun MainNavigation(user: User) {
     val backStack = rememberNavBackStack(Lists)
     val selectedTab = backStack.firstOrNull().toHomeTab()
 
@@ -50,11 +51,7 @@ fun MainNavigation(onSignOut: () -> Unit) {
                     )
                 }
                 entry<Profile> {
-                    ProfileScreen(
-                        name = "Alex Morgan",
-                        email = "alex@example.com",
-                        onSignOut = onSignOut,
-                    )
+                    ProfileRoute(user = user)
                 }
             },
         )

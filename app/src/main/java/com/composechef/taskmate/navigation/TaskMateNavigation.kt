@@ -2,17 +2,16 @@ package com.composechef.taskmate.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
-fun TaskMateNavigation() {
-    var signedIn by rememberSaveable { mutableStateOf(false) }
+fun TaskMateNavigation(sessionViewModel: SessionViewModel = hiltViewModel()) {
+    val session by sessionViewModel.session.collectAsStateWithLifecycle()
 
-    if (signedIn) {
-        MainNavigation(onSignOut = { signedIn = false })
-    } else {
-        AuthNavigation(onSignedIn = { signedIn = true })
+    when (val state = session) {
+        SessionState.Loading -> Unit
+        SessionState.SignedOut -> AuthNavigation()
+        is SessionState.SignedIn -> MainNavigation(user = state.user)
     }
 }

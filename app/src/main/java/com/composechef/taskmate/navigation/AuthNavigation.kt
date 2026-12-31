@@ -12,7 +12,7 @@ import com.composechef.taskmate.feature.auth.SignUpRoute
 import com.composechef.taskmate.feature.auth.WelcomeScreen
 
 @Composable
-fun AuthNavigation(onSignedIn: () -> Unit) {
+fun AuthNavigation() {
     val backStack = rememberNavBackStack(Welcome)
 
     NavDisplay(
