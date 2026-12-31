@@ -10,8 +10,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.composechef.taskmate.core.designsystem.components.HomeScaffold
 import com.composechef.taskmate.core.designsystem.components.HomeTab
 import com.composechef.taskmate.core.model.User
-import com.composechef.taskmate.feature.lists.ListsScreen
-import com.composechef.taskmate.feature.lists.ListsUiState
+import com.composechef.taskmate.feature.lists.ListsRoute
 import com.composechef.taskmate.feature.profile.ProfileRoute
 import com.composechef.taskmate.feature.tasks.MyTasksScreen
 import com.composechef.taskmate.feature.tasks.MyTasksUiState
@@ -34,12 +33,7 @@ fun MainNavigation(user: User) {
             ),
             entryProvider = entryProvider {
                 entry<Lists> {
-                    ListsScreen(
-                        uiState = ListsUiState.Success(emptyList()),
-                        onOpenList = {},
-                        onCreateList = { _, _, _ -> },
-                        onJoinList = {},
-                    )
+                    ListsRoute(onOpenList = {})
                 }
                 entry<MyTasks> {
                     MyTasksScreen(

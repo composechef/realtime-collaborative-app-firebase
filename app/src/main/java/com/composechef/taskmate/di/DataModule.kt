@@ -1,7 +1,9 @@
 package com.composechef.taskmate.di
 
 import com.composechef.taskmate.data.AuthRepository
+import com.composechef.taskmate.data.ListRepository
 import com.composechef.taskmate.data.firebase.FirebaseAuthRepository
+import com.composechef.taskmate.data.firebase.FirestoreListRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -15,4 +17,8 @@ abstract class DataModule {
     @Binds
     @Singleton
     abstract fun bindAuthRepository(repository: FirebaseAuthRepository): AuthRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindListRepository(repository: FirestoreListRepository): ListRepository
 }
