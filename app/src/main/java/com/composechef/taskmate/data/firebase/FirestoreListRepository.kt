@@ -9,6 +9,7 @@ import com.composechef.taskmate.data.firebase.model.InviteDocument
 import com.composechef.taskmate.data.firebase.model.ListDocument
 import com.composechef.taskmate.data.firebase.model.MemberDocument
 import com.composechef.taskmate.data.firebase.model.toDomain
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.snapshots
 import com.google.firebase.firestore.toObject
@@ -83,6 +84,21 @@ class FirestoreListRepository @Inject constructor(
         batch.delete(invites.document(list.code))
         batch.delete(listRef)
         batch.commit().await()
+    }
+
+    override suspend fun findInvite(code: String): ListInvite? {
+        return invites.document(code).get().await().toObject<InviteDocument>()?.toDomain()
+    }
+
+    override suspend fun joinList(listId: String, user: User) {
+        lists.document(listId)
+            .update(
+                mapOf(
+                    "memberIds" to FieldValue.arrayUnion(user.id),
+                    "members.${user.id}" to mapOf("name" to user.name, "initials" to initialsOf(user.name)),
+                )
+            )
+            .await()
     }
 
     private fun newInviteCode(): String {
